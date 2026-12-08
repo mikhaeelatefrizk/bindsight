@@ -17,7 +17,7 @@ docker-pycreds==0.4.0
 einops==0.8.0
 einx==0.3.0
 fairscale==0.4.13
-filelock==4.2.6
+filelock==4.3.0
 frozendict==2.5.1
 frozenlist==1.8.0
 fsspec==2026.9.0
