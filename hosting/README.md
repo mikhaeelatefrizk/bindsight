@@ -17,8 +17,13 @@ mean a successful GitHub publication can take a little time to become visible.
 The unavailable page also links directly to the GitHub Pages workspace so a
 relay failure does not leave visitors without access to a healthy publication.
 
-The relay uses `redirect: 'manual'` and explicitly rejects every redirect or
-other non-success response. `redirect: 'error'` is unsupported by the tested
+The relay uses `redirect: 'manual'` and requires an upstream HTTP 200.
+It never sends a range request, so it rejects partial responses before they
+can be cached as complete files. It discards rejected response streams.
+Local errors use `no-store` and HEAD responses have no body. Directory
+paths and hidden files below the public asset folders are rejected locally.
+
+`redirect: 'error'` is unsupported by the tested
 workerd runtime and throws during request construction, even when the upstream
 would respond without a redirect. Failure logs contain only a bounded reason,
 upstream status and exception type. They omit visitor URLs/headers, upstream

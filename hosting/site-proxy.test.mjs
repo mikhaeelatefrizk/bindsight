@@ -3,6 +3,50 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {serve, upstreamPath} from './site-proxy.mjs';
 
+test('a partial or empty upstream response cannot become a complete download', async () => {
+  for (const status of [202, 204, 205, 206]) {
+    const events = [];
+    const response = await serve(new Request('https://site.test/downloads/sample.zip'),
+      async () => new Response(status === 206 ? 'fragment' : null, {status}),
+      15000, event => events.push(event));
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.equal(events[0].upstream_status, status);
+    assert.doesNotMatch(await response.text(), /fragment/);
+  }
+});
+
+test('HEAD errors have no body and share privacy headers with ordinary responses', async () => {
+  for (const path of ['/', '/unpublished']) {
+    const response = await serve(new Request('https://site.test' + path, {method: 'HEAD'}),
+      async () => new Response(null, {status: 503}), 15000, () => {});
+    assert.equal(response.status, path === '/' ? 503 : 404);
+    assert.equal(response.body, null);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.equal(response.headers.get('Referrer-Policy'), 'no-referrer');
+    assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+  }
+});
+
+test('directory paths and hidden files are rejected locally', async () => {
+  let calls = 0;
+  for (const path of ['/assets//index.js', '/assets/.cache/a', '/downloads/.hidden', '/assets/img/']) {
+    const response = await serve(new Request('https://site.test' + path),
+      async () => { calls++; return new Response('unexpected'); });
+    assert.equal(response.status, 404);
+  }
+  assert.equal(calls, 0);
+});
+
+test('rejected upstream streams are released without returning private data', async () => {
+  let released = false;
+  const body = new ReadableStream({ cancel() { released = true; } });
+  const response = await serve(new Request('https://site.test/'),
+    async () => new Response(body, {status: 500}), 15000, () => {});
+  assert.equal(response.status, 503);
+  assert.equal(released, true);
+});
+
 test('only authored public artifact paths can reach the fixed upstream', () => {
   assert.equal(upstreamPath('/'), '/bindsight/workspace/index.html');
   assert.equal(upstreamPath('/downloads/bindsight-local.zip'), '/bindsight/workspace/downloads/bindsight-local.zip');
