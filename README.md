@@ -2,16 +2,16 @@
 
 **Author:** [Mikhaeel Atef Rizk Wahba](https://github.com/mikhaeelatefrizk) · GitHub: `@mikhaeelatefrizk`
 
-### [Open the Bindsight research workspace](https://bindsight-research.mikha-50.chatgpt.site)
+### [Open the Bindsight research workspace](https://bindsight-research.mikhaeelatef.chatgpt.site)
 
 **Start here:** open the website above. You do not need to understand the code or
 download the repository to explore the existing results.
 
 | What you want to do | Where to go |
 | --- | --- |
-| Inspect the 20 real predicted protein complexes | [Structure explorer](https://bindsight-research.mikha-50.chatgpt.site/#structures) — select a design, rotate it, or download its original file. |
-| Understand the findings and their limitations | [The evidence](https://bindsight-research.mikha-50.chatgpt.site/#evidence) — inspect the study and paired controls. |
-| Analyse your own human bulk RNA-seq data | [Run locally](https://bindsight-research.mikha-50.chatgpt.site/#run) — choose your operating system and follow the one-time setup. |
+| Inspect the 20 real predicted protein complexes | [Structure explorer](https://bindsight-research.mikhaeelatef.chatgpt.site/#structures) — select a design, rotate it, or download its original file. |
+| Understand the findings and their limitations | [The evidence](https://bindsight-research.mikhaeelatef.chatgpt.site/#evidence) — inspect the study and paired controls. |
+| Analyse your own human bulk RNA-seq data | [Run locally](https://bindsight-research.mikhaeelatef.chatgpt.site/#run) — choose your operating system and follow the one-time setup. |
 
 For a new analysis, choose your computer on **Run locally**, download the companion,
 and approve its one-time setup. It installs its own Python and analysis packages;

@@ -4,7 +4,7 @@ The hosted website explores committed research evidence and provides the compani
 
 ## Install and open
 
-1. Open [Run locally](https://bindsight-research.mikha-50.chatgpt.site/#run) and choose your computer.
+1. Open [Run locally](https://bindsight-research.mikhaeelatef.chatgpt.site/#run) and choose your computer.
 2. Download and open the **Bindsight Companion**. Mac and Linux downloads are ZIP archives: extract the application first.
 3. Approve **Set up and open Bindsight** in its window. The companion downloads a private Python runtime, verifies the source archive against the published checksum and revision, and installs the CPU scientific packages with `envs/constraints.txt`.
 4. The research interface opens in your browser. Use **New analysis** for RNA-seq, **Your analyses** for saved work, and **Protein design** for the optional GPU workflow.
